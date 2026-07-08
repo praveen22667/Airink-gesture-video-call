@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>AirInk — draw on the call with a finger in the air</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== LOBBY ===== -->
+  <main id="lobby" class="screen">
+    <div class="lobby-card">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-name">AirInk</span>
+      </div>
+      <h1>Point at the camera. Draw on the call.</h1>
+      <p class="sub">No pen, no mouse. Hold your index finger up in front of your webcam and it becomes ink, synced live with the other person.</p>
+
+      <label class="field-label" for="room-input">Room code</label>
+      <div class="code-row">
+        <input id="room-input" type="text" placeholder="e.g. amber-fox-42" autocomplete="off" spellcheck="false" />
+        <button id="generate-btn" class="ghost-btn" title="Generate a room code">Generate</button>
+      </div>
+
+      <button id="join-btn" class="primary-btn">Enter room</button>
+      <p id="lobby-error" class="error-text" hidden></p>
+
+      <p class="hint">Both people need the exact same code. Camera and microphone access will be requested next, along with a one-time download of the hand-tracking model.</p>
+    </div>
+  </main>
+
+  <!-- ===== CALL ===== -->
+  <main id="call" class="screen" hidden>
+    <header class="topbar">
+      <div class="room-readout">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">Waiting for someone to join…</span>
+        <span class="code-chip" id="code-chip"></span>
+        <button id="copy-code-btn" class="icon-chip" title="Copy room code">copy</button>
+      </div>
+      <div class="hand-readout">
+        <span class="hand-dot" id="hand-dot"></span>
+        <span id="hand-text">Loading hand-tracking model…</span>
+      </div>
+      <button id="leave-btn" class="danger-btn">Leave</button>
+    </header>
+
+    <div class="stage">
+      <div class="video-grid" id="video-grid">
+        <video id="remote-video" autoplay playsinline></video>
+        <div class="empty-remote" id="empty-remote">
+          <span class="empty-glyph"></span>
+          <p>Nobody else is here yet</p>
+        </div>
+
+        <div class="local-wrap">
+          <video id="local-video" autoplay playsinline muted></video>
+          <canvas id="skeleton-canvas"></canvas>
+        </div>
+
+        <canvas id="ink-canvas"></canvas>
+      </div>
+    </div>
+
+    <footer class="pen-tray" id="pen-tray">
+      <div class="swatches" id="swatches">
+        <button class="swab" data-color="#C6F24E" style="--swab:#C6F24E"></button>
+        <button class="swab" data-color="#8C7CF0" style="--swab:#8C7CF0"></button>
+        <button class="swab" data-color="#F0708C" style="--swab:#F0708C"></button>
+        <button class="swab" data-color="#EAF0F1" style="--swab:#EAF0F1"></button>
+      </div>
+
+      <div class="tray-divider"></div>
+
+      <input id="size-slider" type="range" min="2" max="24" value="6" title="Pen thickness" />
+
+      <div class="tray-divider"></div>
+
+      <button id="eraser-btn" class="tool-btn" title="Eraser">eraser</button>
+      <button id="undo-btn" class="tool-btn" title="Undo my last stroke">undo</button>
+      <button id="clear-btn" class="tool-btn" title="Clear board for both">clear</button>
+      <button id="pause-btn" class="tool-btn active" title="Pause/resume gesture drawing">gesture on</button>
+
+      <div class="tray-divider"></div>
+
+      <button id="mic-btn" class="tool-btn active" title="Toggle microphone">mic</button>
+      <button id="cam-btn" class="tool-btn active" title="Toggle camera">cam</button>
+    </footer>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="client.js"></script>
+</body>
+</html>

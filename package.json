@@ -1,0 +1,13 @@
+{
+  "name": "airink-call",
+  "version": "1.0.0",
+  "description": "1-on-1 video calling app where you draw by pointing your index finger at the camera — no mouse, no stylus",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
